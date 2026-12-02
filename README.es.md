@@ -21,7 +21,34 @@
 
 *La alternativa gratuita, local y de código abierto a **OpusClip**, **Vizard.ai**, **Klap** y **CapCut Pro** — creada y compartida por **[Xavi6709 (XavierCuevas)](https://github.com/XavierCuevas)**.*
 
+<br>
+
+<img src="docs/screenshots/live-matrix.jpg" alt="ThunderClips · Estudio de Clips con IA y Matriz de Directos" width="100%" />
+
 </div>
+
+---
+
+## 📸 Interfaz y Clips 9:16 Reales
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/clips-gallery.jpg" alt="Clips 9:16 generados con Gamer Split y Subtítulos Karaoke" width="100%" /><br>
+      <strong>Clips 9:16 Generados · Gamer Split, Ganchos y Subtítulos Karaoke</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/live-capture.jpg" alt="Captura de Directos en Vivo en Kick/Twitch/YouTube/TikTok" width="100%" /><br>
+      <strong>Captura de Directos en Vivo · Clip Fuego 🔥 y Telemetría</strong>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/video-slots.jpg" alt="Clipeador Multi-Slot de Vídeos con Colas" width="82%" /><br>
+      <strong>Clipeador Automático Multi-Slot con Colas Independientes</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 

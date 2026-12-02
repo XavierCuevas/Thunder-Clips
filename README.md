@@ -21,7 +21,34 @@
 
 *The free, local Windows alternative to **OpusClip**, **Vizard.ai**, **Klap**, and **CapCut Pro** — built & open-sourced by **[Xavi6709 (XavierCuevas)](https://github.com/XavierCuevas)**.*
 
+<br>
+
+<img src="docs/screenshots/live-matrix.jpg" alt="ThunderClips · AI Viral Clip Studio & Multi-Stream Matrix" width="100%" />
+
 </div>
+
+---
+
+## 📸 Interface & Real 9:16 Output
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/clips-gallery.jpg" alt="Generated 9:16 Clips with Gamer Split & Karaoke Subtitles" width="100%" /><br>
+      <strong>9:16 Generated Clips · Gamer Split, Hook Titles & Karaoke Subtitles</strong>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/live-capture.jpg" alt="Real-Time Live Stream Capture on Kick/Twitch/YouTube/TikTok" width="100%" /><br>
+      <strong>Real-Time Live Stream Capture · Fire Clip 🔥 & Telemetry</strong>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/video-slots.jpg" alt="Multi-Slot Video Clipper with Queues" width="82%" /><br>
+      <strong>Independent Multi-Slot AI Video Clipper & Queues</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 
