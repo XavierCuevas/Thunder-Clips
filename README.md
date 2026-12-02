@@ -1,126 +1,150 @@
 <div align="center">
 
 # ⚡ ThunderClips
-### Free & Open-Source AI Viral Clip Studio for Windows
-*The local-first, 100% free open-source alternative to OpusClip, Vizard, Klap, CapCut & LosslessCut*
 
-[![Version](https://img.shields.io/badge/version-v0.4.6-7c3aed?style=for-the-badge)](https://github.com/XavierCuevas/Thunde-Clips)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0ea5e9?style=for-the-badge&logo=windows)](https://github.com/XavierCuevas/Thunde-Clips)
-[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Languages](https://img.shields.io/badge/UI-ES%20%7C%20EN-10b981?style=for-the-badge)](https://github.com/XavierCuevas/Thunde-Clips)
-[![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b?style=for-the-badge)](LICENSE)
+### Open-Source AI Viral Clip Studio & Manual 9:16 Editor for Windows
+**Drop a video link or live stream. Get vertical 9:16 clips with karaoke subtitles — 100% free, local-first, zero accounts.**
 
-[![Download Windows Installer](https://img.shields.io/badge/Download%20Windows%20Installer-v0.4.6%20.exe-10b981?style=for-the-badge&logo=windows)](https://github.com/XavierCuevas/Thunde-Clips/releases/latest)
+**[🇺🇸 English](README.md)** · **[🇪🇸 Español](README.es.md)**
+
+[![GitHub Stars](https://img.shields.io/github/stars/XavierCuevas/Thunder-Clips?style=for-the-badge&color=eab308)](https://github.com/XavierCuevas/Thunder-Clips/stargazers)
+[![Version](https://img.shields.io/badge/release-v0.4.6-7c3aed?style=for-the-badge)](https://github.com/XavierCuevas/Thunder-Clips/releases/latest)
+[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0ea5e9?style=for-the-badge&logo=windows)](https://github.com/XavierCuevas/Thunder-Clips/releases/latest)
+[![Bilingual](https://img.shields.io/badge/Languages-English%20%7C%20Espa%C3%B1ol-10b981?style=for-the-badge)](README.es.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
+
+<br>
+
+[![Download Windows Installer](https://img.shields.io/badge/Download%20Windows%20Installer-v0.4.6%20.exe-10b981?style=for-the-badge&logo=windows)](https://github.com/XavierCuevas/Thunder-Clips/releases/latest)
+&nbsp;
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/xavi6709)
 
-**Turn long videos and live streams into vertical 9:16 clips for TikTok, Reels & YouTube Shorts — 100% free, local-first, no accounts, no subscriptions, no forced watermarks.**  
-*Convierte vídeos largos y directos en clips verticales 9:16 para TikTok, Reels y YouTube Shorts — 100% gratis, local, sin cuentas, sin suscripciones ni marcas de agua forzadas.*
-
-Created & open-sourced by **[Xavi6709 (XavierCuevas)](https://github.com/XavierCuevas)** · Contact: `xaviercuevas071@gmail.com`
+*The free, local Windows alternative to **OpusClip**, **Vizard.ai**, **Klap**, and **CapCut Pro** — built & open-sourced by **[Xavi6709 (XavierCuevas)](https://github.com/XavierCuevas)**.*
 
 </div>
 
 ---
 
-## 💡 About ThunderClips / Acerca de ThunderClips
+## 🎯 Why ThunderClips?
 
-Most AI clipping tools like **OpusClip**, **Vizard.ai**, **Klap**, or **Munch** charge monthly subscriptions, limit export minutes, require cloud uploads, and lock exports behind accounts or watermarks.
+Most AI clippers (**OpusClip, Vizard, Klap, Munch**) charge **$15–$50+/month**, force cloud uploads, cap export minutes, and lock downloads behind accounts or watermarks.
 
-**ThunderClips** brings that entire workflow directly to your own Windows PC — **completely free and open source**:
-- 🔒 **100% Local & Private:** Your videos, projects, and API keys never leave your computer.
-- 💸 **Zero Subscriptions:** No accounts, no logins, no paywalls, and no credit limits.
-- 🧠 **Powered by Google Gemini (Free Tier) + Local Faster-Whisper:** You plug in your own **free Google Gemini API key** (no credit card required), while audio transcription runs 100% offline on your CPU/GPU.
-- ✂️ **Built-in Manual Clip Editor (CapCut + LosslessCut style):** Even **without** any API key, you get a complete manual vertical editor with 1s lossless cuts, live 9:16 phone preview, karaoke subtitles, and live DVR.
+**ThunderClips** gives creators a **native Windows desktop studio** that runs **100% locally on your own hardware** with **zero subscriptions, zero logins, and zero watermarks**:
 
-### How does ThunderClips compare?
+```text
+  [ YouTube / Twitch / Kick / TikTok / Live / Local MP4 ]
+                           │
+                           ▼
+   ┌───────────────────────────────────────────────────┐
+   │  Local Faster-Whisper (100% Offline CPU int8)     │
+   │  + Free Google Gemini API (BYOK · $0 / No Card)   │
+   │  + YuNet Face Tracking & GPU Encoding (NVENC/QSV) │
+   └───────────────────────────────────────────────────┘
+                           │
+                           ▼
+  [ Ready-to-Post 9:16 Clips · Karaoke Subtitles · Manual Studio ]
+```
 
-| Feature | **ThunderClips (Open Source)** | Paid Cloud Clippers *(OpusClip, Vizard, Klap)* |
+### ⚡ What Makes ThunderClips Different
+
+- **🖥️ 1-Click Windows `.exe` Installer (Python + FFmpeg bundled):** No Docker, no Redis, no terminal needed — install and start clipping in 30 seconds.
+- **📡 True Real-Time Live Stream Clipping + Circular DVR:** Clip **Twitch, Kick, YouTube Live, and TikTok** *while the stream is live* in continuous chunks, hit **Fire Clip 🔥** to capture the last minute instantly, or use the **15–60 min rolling DVR buffer** inside the Manual Editor.
+- **✂️ Full Built-In Manual Clip Editor (100% Offline, No API Key Required):** CapCut + LosslessCut workflow built right in — dual 16:9 cropper + live 9:16 phone preview, **Safe Zones** (TikTok/Reels/Shorts), drag-and-resize **Gamer (Camera + Game)** boxes, **Loop A➔B**, **Undo/Redo**, **Silence & Scene Detection**, and **<1s Lossless Cuts**.
+- **🌍 First-Class Bilingual Support (`EN` & `ES`):** Instant **English ↔ Spanish** UI toggle in the sidebar, Settings, and the 14-step guided tour — plus **700+ built-in slang terms** cleanly separated by language (**English US/UK** streaming & gaming slang + **10 Spanish-speaking regions**) so Whisper and Gemini never mangle creator slang.
+- **🔒 Private & Open Source (MIT):** Your videos, projects, and keys stay 100% on your PC. Inspect every line of code.
+
+---
+
+## ⚖️ ThunderClips vs. Paid Cloud Clippers
+
+| Feature | **⚡ ThunderClips (MIT)** | Paid Cloud Tools *(OpusClip, Vizard, Klap)* |
 |---|:---:|:---:|
-| **Price** | **100% Free ($0)** | $15 – $50+ / month |
-| **Account / Login required** | **No** | Yes |
-| **Runs locally on your PC** | **Yes (100% local)** | Cloud upload required |
-| **AI Viral Clipping + Karaoke Subs** | **Yes (Free Gemini API + Local Whisper)** | Paid minutes/credits |
-| **Manual Editor + 1s Lossless Cut** | **Yes (100% offline, no key needed)** | Limited / Paid |
-| **Live Streams Capture (Twitch/Kick/YT/TikTok)** | **Yes (Real-time + DVR)** | Usually VOD only |
-| **Forced Watermark** | **None** | Yes on free plans |
-| **Source Code Inspectable** | **100% Open Source (MIT)** | Closed source |
+| **Cost** | **100% Free ($0 forever)** | $15 – $50+ / month |
+| **Account / Login / Telemetry** | **None** | Required |
+| **Local Rendering (NVENC / QSV / CPU)** | **Yes — zero upload wait** | Slow cloud uploads & queues |
+| **AI Auto-Clipper + Viral Hooks** | **Yes (Free Gemini API + Local Whisper)** | Credit / minute caps |
+| **Manual Editor + 1s Lossless Cut** | **Yes — 100% offline, no API key** | Basic or paywalled |
+| **Live Stream Capture + Circular DVR** | **Yes (Twitch, Kick, YouTube, TikTok)** | VOD / replay only |
+| **Bilingual UI & Slang Engine (EN / ES)** | **Yes (700+ US/UK & LatAm/ES terms)** | Generic transcription |
+| **Forced Watermark** | **Never** | Yes on free plans |
 
 ---
 
-## 🔑 Free Google Gemini API Setup (0 Cost · No Credit Card)
+## 🔑 Free Google Gemini API (Zero Cost · No Credit Card)
 
-ThunderClips uses **Google Gemini** for AI viral moment detection, hook titles, and optional subtitle spell-checking — and **Google AI Studio gives you a generous free tier with NO credit card required**:
+ThunderClips uses **Bring Your Own Key (BYOK)** with **Google Gemini** for AI viral moment detection, hook titles, and optional subtitle spell-checking. Google AI Studio's free tier requires **no credit card**:
 
-1. Go to **[aistudio.google.com/apikey](https://aistudio.google.com/apikey)** and sign in with your Google account.
-2. Click **"Create API Key"** (free tier includes up to ~1,500 requests/day at `$0.00`).
+1. Visit **[aistudio.google.com/apikey](https://aistudio.google.com/apikey)** and sign in with Google.
+2. Click **"Create API Key"** (free tier gives ~1,500 requests/day at `$0.00`).
 3. Open **ThunderClips → Settings → Google Gemini API Key**, paste your key, and click **Save**.
-4. Your key is stored **locally in your own `.env` file** — never sent anywhere except directly to Google's API.
+4. Your key is stored **locally in your own `.env` file** and never shared with any third-party server.
 
-> **Tip:** Don't want to use any API key? The **Manual Clip Editor** (trimming, 9:16 framing, active speaker / gamer split, local Whisper karaoke subtitles, 1s lossless cuts, and Live DVR) works **100% offline without Gemini**!
-
----
-
-## ✨ Key Features / Características Principales
-
-| Module / Módulo | Description / Descripción |
-|---|---|
-| 🎬 **AI Video Clipper** | Paste a YouTube, Twitch VOD, Kick, or TikTok link (or open a local MP4/MKV/MOV). Transcribes locally with **Faster-Whisper** and finds the best hooks & viral moments with **Google Gemini**. |
-| ✂️ **Manual Clip Editor** | 100% free CapCut-style studio (no API key needed): choose download quality before starting, 16:9 framing + live 9:16 phone preview, dual **Camera + Game** boxes, **Safe Zones**, **Loop A➔B**, **Undo/Redo**, **1s Lossless Cut**, **Karaoke Subtitles**, and **Live DVR** recording. |
-| 📡 **Live Streams Matrix** | Monitor and clip live streams in real time (**Twitch, Kick, YouTube Live, TikTok**) in continuous chunks + instant **Fire Clip** capture. |
-| 💬 **Smart Subtitles (ES / EN)** | Local **Faster-Whisper** word-level timestamps, animated `.ass` karaoke templates (*Hormozi, MrBeast, Minimal, Urban Neon*), plus **700+ ES & EN slang terms** (US, UK, LatAm, Spain) and optional Gemini AI refinement. |
-| 🌍 **Bilingual UI (ES / EN)** | Instant **Spanish ↔ English** toggle in the left sidebar, Settings, and inside the interactive 14-step guided tour. |
-| 💾 **Storage & Safe Cleanup** | Visual disk breakdown separating raw downloads, temporary caches, and finished 9:16 clips—purge gigabytes safely without touching exported clips. |
+> **No API Key? No problem!** The entire **Manual Clip Editor** (9:16 framing, active speaker / gamer split, local Faster-Whisper karaoke subtitles, 1s lossless cuts, and Live DVR) works **100% offline without Gemini**.
 
 ---
 
-## ⌨️ Manual Editor Shortcuts / Atajos del Editor Manual
+## 🚀 Quick Start
 
-| Shortcut | Action | Acción |
-|---|---|---|
-| `Space` | Play / Pause | Reproducir / Pausar |
-| `I` / `O` | Set Point A (Start) / Point B (End) | Fijar Punto A (Inicio) / Punto B (Fin) |
-| `K` | Add `[A ➔ B]` clip to project | Añadir clip `[A ➔ B]` al proyecto |
-| `S` | Split selected clip at playhead | Dividir clip seleccionado en el cursor |
-| `M` | Drop Hype marker / Pin | Clavar pin / marcador Hype |
-| `J` / `L` | Seek `-2s` / `+2s` | Retroceder `-2s` / Avanzar `+2s` |
-| `←` / `→` | Seek `-1s` / `+1s` (`Shift` = `±0.1s`) | Mover `-1s` / `+1s` (`Shift` = `±0.1s`) |
-| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo clip edits | Deshacer / Rehacer cambios en clips |
-| `Ctrl+S` | Save project | Guardar proyecto |
-| `Delete` | Delete selected clip | Eliminar clip seleccionado |
-| `Ctrl+B` | Toggle left sidebar | Ocultar / Mostrar barra lateral |
+### Option 1 — Windows Installer *(Recommended · No Python Needed)*
+1. Download **`ThunderClips_Setup_v0.4.6.exe`** from **[Latest Release](https://github.com/XavierCuevas/Thunder-Clips/releases/latest)**.
+2. Run the installer on **Windows 10 / 11 (64-bit)**.
+3. Switch between **English (`EN`)** and **Español (`ES`)** anytime from the left sidebar or the guided tour.
 
----
-
-## 🚀 Download & Installation / Descarga e Instalación
-
-### Option 1: Windows Installer (Recommended — No Python required)
-Download **`ThunderClips_Setup_v0.4.6.exe`** from **[Releases](https://github.com/XavierCuevas/Thunde-Clips/releases/latest)** and run it on Windows 10/11 (64-bit).
-
-### Option 2: Run from Source (Python 3.10+)
+### Option 2 — Run from Source *(Python 3.10+)*
 
 ```powershell
-# 1. Clone the repository / Clona el repositorio
-git clone https://github.com/XavierCuevas/Thunde-Clips.git
-cd Thunde-Clips
-
-# 2. Create and activate virtual environment / Crea y activa el entorno virtual
+git clone https://github.com/XavierCuevas/Thunder-Clips.git
+cd Thunder-Clips
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-
-# 3. Install dependencies / Instala las dependencias
 pip install -r requirements.txt
-
-# 4. Create local environment file / Crea tu .env local
 Copy-Item .env.example .env
-
-# 5. Launch ThunderClips / Inicia ThunderClips
 python web_app.py
 ```
 
-### 📦 Build Windows `.exe` Installer / 🧪 Run Tests
+---
+
+## ⌨️ Manual Editor Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Space` | Play / Pause |
+| `I` / `O` | Set Start (`Point A`) / End (`Point B`) |
+| `K` | Add `[A ➔ B]` clip to project |
+| `S` | Split selected clip at playhead |
+| `M` | Drop Hype marker / Pin |
+| `J` / `L` | Seek `-2s` / `+2s` |
+| `←` / `→` | Seek `-1s` / `+1s` (`Shift` = `±0.1s`) |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo clip edits |
+| `Ctrl+S` | Save project |
+| `Delete` | Delete selected clip |
+| `Ctrl+B` | Toggle sidebar |
+
+---
+
+<details>
+<summary><strong>🗂️ Project Architecture, Tests & Building the Installer</strong></summary>
+
+```text
+├── web_app.py              # Desktop launcher (Edge WebView2) & Bridge API
+├── main.py                 # Multi-slot async pipeline controller
+├── editor.py               # 9:16 framing, YuNet face tracking, ASS karaoke & FFmpeg render
+├── transcriber.py          # Local Faster-Whisper (CPU int8, EN / ES / Auto)
+├── analyzer.py             # Google Gemini viral moment & hook detection
+├── correccion.py           # Optional Gemini AI subtitle spell-check (EN / ES)
+├── diccionarios.py         # 700+ slang terms (EN: US & UK + ES: 10 countries)
+├── downloader.py           # yt-dlp + FFmpeg ingestion with quality presets & cache
+├── live_stream_manager.py  # Continuous live-stream chunk capture & Fire Clip
+├── manual_live_dvr.py      # Rolling circular DVR buffer for live manual clipping
+├── library.py              # Local video & clip library database
+├── storage_manager.py      # Safe disk audit & raw cache cleanup
+├── hardware.py             # Automatic CPU/RAM/GPU (NVENC / QSV) profiling
+├── web/                    # Obsidian UI (index.html, app.js, i18n.js, style.css)
+└── installer/              # PyInstaller + standalone Windows Setup .exe builder
+```
 
 ```powershell
-# Run full headless test suite (53 tests)
+# Run full headless test suite (53 automated tests)
 .\venv\Scripts\python.exe test_headless_app.py
 
 # Build standalone Windows Setup .exe
@@ -128,23 +152,26 @@ $env:TC_OUTPUT_TAG="v0.4.6"
 .\venv\Scripts\python.exe installer\build_installer.py
 ```
 
+</details>
+
 ---
 
-## 🐛 Feedback, Bug Reports & Contact / Feedback y Contacto
+## 🐛 Feedback, Bug Reports & Contact
 
-Found a bug or have an idea for a new feature? You can report it directly from the **Feedback / Bugs** button inside the app, or reach out here:
+ThunderClips includes a built-in **Feedback / Bugs** button right in the sidebar so you can report issues or suggest features in seconds:
 
-- 🐛 **GitHub Issues:** [Open a Bug Report or Feature Request](https://github.com/XavierCuevas/Thunde-Clips/issues/new/choose)
+- 🐛 **GitHub Issues:** [Report a Bug or Request a Feature](https://github.com/XavierCuevas/Thunder-Clips/issues/new/choose)
 - 📧 **Email:** `xaviercuevas071@gmail.com`
-- 💻 **Author:** [Xavi6709 (XavierCuevas)](https://github.com/XavierCuevas)
+- 👤 **Author:** [Xavi6709 (XavierCuevas)](https://github.com/XavierCuevas)
 
 ---
 
-## ☕ Support the Project / Apoya el Proyecto
+## ⭐ Support the Project
 
-ThunderClips is shared completely for **free** by **[Xavi6709 (XavierCuevas)](https://github.com/XavierCuevas)**.  
-If this tool saves you hours of editing or replaces a paid monthly subscription, consider buying me a coffee on Ko-fi!  
-*Si esta herramienta te ahorra horas de edición o te ahorra una suscripción mensual, ¡puedes invitarme un café en Ko-fi!*
+If **ThunderClips** saves you editing time or replaces a paid subscription:
+1. **Give this repo a ⭐ Star** so more creators can find it!
+2. Share it with a streamer, podcaster, or video editor.
+3. Optionally buy me a coffee on Ko-fi:
 
 <div align="center">
 
@@ -156,4 +183,4 @@ If this tool saves you hours of editing or replaces a paid monthly subscription,
 
 ## 📄 License
 
-Distributed under the **MIT License**. See [LICENSE](LICENSE) for more information.
+Released under the **MIT License**. See [LICENSE](LICENSE) for details.

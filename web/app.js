@@ -19811,7 +19811,7 @@ function _construirReporteFeedbackApp() {
 function enviarFeedbackAGithubApp() {
   const rep = _construirReporteFeedbackApp();
   const label = _tipoFeedbackApp === 'bug' ? 'bug' : (_tipoFeedbackApp === 'idea' ? 'enhancement' : 'question');
-  const url = `https://github.com/XavierCuevas/Thunde-Clips/issues/new?title=${encodeURIComponent(rep.titulo)}&body=${encodeURIComponent(rep.cuerpo)}&labels=${encodeURIComponent(label)}`;
+  const url = `https://github.com/XavierCuevas/Thunder-Clips/issues/new?title=${encodeURIComponent(rep.titulo)}&body=${encodeURIComponent(rep.cuerpo)}&labels=${encodeURIComponent(label)}`;
   abrirEnlaceExterno(url);
   cerrarModalFeedbackApp();
   mostrarToast('Abriendo GitHub Issues con tu reporte listo...', 'info', 3000);
