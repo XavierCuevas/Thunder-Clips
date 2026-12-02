@@ -19761,6 +19761,82 @@ function cambiarIdiomaUI(lang) {
 }
 window.cambiarIdiomaUI = cambiarIdiomaUI;
 
+// ── MÓDULO DE FEEDBACK Y REPORTE DE BUGS (OPEN SOURCE) ──
+let _tipoFeedbackApp = 'bug';
+
+function abrirModalFeedbackApp() {
+  const modal = document.getElementById('modal-feedback-app');
+  if (!modal) return;
+  seleccionarTipoFeedbackApp(_tipoFeedbackApp || 'bug');
+  modal.style.display = 'flex';
+  const inp = document.getElementById('input-feedback-titulo');
+  if (inp) setTimeout(() => inp.focus(), 60);
+}
+window.abrirModalFeedbackApp = abrirModalFeedbackApp;
+
+function cerrarModalFeedbackApp() {
+  const modal = document.getElementById('modal-feedback-app');
+  if (modal) modal.style.display = 'none';
+}
+window.cerrarModalFeedbackApp = cerrarModalFeedbackApp;
+
+function seleccionarTipoFeedbackApp(tipo) {
+  _tipoFeedbackApp = ['bug', 'idea', 'question'].includes(tipo) ? tipo : 'bug';
+  ['bug', 'idea', 'question'].forEach((t) => {
+    const el = document.getElementById(`fb-type-${t}`);
+    if (el) el.classList.toggle('active', t === _tipoFeedbackApp);
+  });
+}
+window.seleccionarTipoFeedbackApp = seleccionarTipoFeedbackApp;
+
+function _construirReporteFeedbackApp() {
+  const tipoMap = { bug: '[Bug]', idea: '[Feature]', question: '[Question]' };
+  const pref = tipoMap[_tipoFeedbackApp] || '[Feedback]';
+  const tituloRaw = (document.getElementById('input-feedback-titulo')?.value || '').trim();
+  const detalleRaw = (document.getElementById('input-feedback-detalle')?.value || '').trim();
+  const ver = window._appVersion || '0.4.6';
+  const lang = (window.TC_I18N && typeof window.TC_I18N.getLang === 'function') ? window.TC_I18N.getLang() : 'es';
+  const titulo = `${pref} ${tituloRaw || 'ThunderClips Feedback'}`;
+  const cuerpo = [
+    detalleRaw || '(Describe aquí el problema o sugerencia)',
+    '',
+    '---',
+    `**App:** ThunderClips v${ver} (Open Source)`,
+    `**UI Lang:** ${lang.toUpperCase()}`,
+    `**OS:** Windows Desktop`,
+  ].join('\n');
+  return { titulo, cuerpo, vacio: !tituloRaw && !detalleRaw };
+}
+
+function enviarFeedbackAGithubApp() {
+  const rep = _construirReporteFeedbackApp();
+  const label = _tipoFeedbackApp === 'bug' ? 'bug' : (_tipoFeedbackApp === 'idea' ? 'enhancement' : 'question');
+  const url = `https://github.com/XavierCuevas/Thunde-Clips/issues/new?title=${encodeURIComponent(rep.titulo)}&body=${encodeURIComponent(rep.cuerpo)}&labels=${encodeURIComponent(label)}`;
+  abrirEnlaceExterno(url);
+  cerrarModalFeedbackApp();
+  mostrarToast('Abriendo GitHub Issues con tu reporte listo...', 'info', 3000);
+}
+window.enviarFeedbackAGithubApp = enviarFeedbackAGithubApp;
+
+function enviarFeedbackPorCorreoApp() {
+  const rep = _construirReporteFeedbackApp();
+  const url = `mailto:xaviercuevas071@gmail.com?subject=${encodeURIComponent(rep.titulo)}&body=${encodeURIComponent(rep.cuerpo)}`;
+  abrirEnlaceExterno(url);
+  cerrarModalFeedbackApp();
+  mostrarToast('Abriendo cliente de correo hacia xaviercuevas071@gmail.com...', 'info', 3000);
+}
+window.enviarFeedbackPorCorreoApp = enviarFeedbackPorCorreoApp;
+
+function copiarReporteFeedbackApp() {
+  const rep = _construirReporteFeedbackApp();
+  const texto = `${rep.titulo}\n\n${rep.cuerpo}\n\nContacto: xaviercuevas071@gmail.com`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).catch(() => {});
+  }
+  mostrarToast('Reporte copiado al portapapeles', 'exito', 2200);
+}
+window.copiarReporteFeedbackApp = copiarReporteFeedbackApp;
+
 // ==========================================
 // MÓDULO DE ACTUALIZACIONES Y MANTENIMIENTO
 // ==========================================

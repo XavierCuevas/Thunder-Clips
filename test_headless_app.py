@@ -773,7 +773,8 @@ def main() -> int:
         assert 'nav-item-lacasa" data-tab="lacasa" onclick="cambiarPestana(\'lacasa\')" style="display: none !important;"' in html_txt
         assert 'https://github.com/XavierCuevas' in html_txt and 'Xavi6709' in html_txt
         assert 'https://ko-fi.com/xavi6709' in html_txt
-        assert 'i18n.js?v=66' in html_txt and 'cambiarIdiomaUI' in html_txt and 'TC_I18N' in i18n_txt
+        assert 'id="modal-feedback-app"' in html_txt and 'xaviercuevas071@gmail.com' in html_txt and 'abrirModalFeedbackApp' in js_txt
+        assert 'i18n.js?v=67' in html_txt and 'cambiarIdiomaUI' in html_txt and 'TC_I18N' in i18n_txt
         # Jergas en inglés (US + UK) sin mezclar con español
         assert "US" in _dicc_oss.DICCIONARIOS_PAISES and "UK" in _dicc_oss.DICCIONARIOS_PAISES
         gl_en = _dicc_oss.obtener_glosario_combinado(idioma="en").lower()
@@ -1934,7 +1935,7 @@ def main() -> int:
         assert 'z-index: 20050;' in css_txt.split('.capcut-studio-overlay')[1][:120]
         assert 'flex-wrap: wrap;' in css_txt.split('.clip-card-actions')[2][:120]
         assert 'abrirConfigClipTiktok(clip.id)' in js_txt.split('strip.addEventListener(\'click\'')[1][:160]
-        assert 'style.css?v=66' in html_txt and 'app.js?v=66' in html_txt
+        assert 'style.css?v=67' in html_txt and 'app.js?v=67' in html_txt
         assert 'id="lacasa-manual-30m-bar"' in html_txt and 'id="modal-lacasa-aviso-sin-grabacion"' in html_txt and 'id="manual-cfg-es-lacasa"' in html_txt
         assert 'id="cfg-lacasa-chunk-mins"' in html_txt and 'id="cfg-lacasa-anti-cid"' in html_txt and 'id="cfg-lacasa-buffer-mins"' in html_txt
         assert 'abrirEditorManualDesdeLaCasa' in js_txt and 'alternarPregrabacionLaCasa' in js_txt and 'seleccionarRangoRecienteManual' in js_txt

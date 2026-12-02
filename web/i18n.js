@@ -32,6 +32,24 @@
     'Idioma': 'Language',
     'Apoyar en Ko-fi': 'Support on Ko-fi',
     'Invítame un café · xavi6709': 'Buy me a coffee · xavi6709',
+    'Feedback / Bugs': 'Feedback / Bugs',
+    'Ayúdanos a mejorar': 'Help us improve',
+    'Feedback, Bugs y Contacto': 'Feedback, Bugs & Contact',
+    '¿Encontraste un fallo o tienes una idea? Reporta directo en GitHub o escribe a xaviercuevas071@gmail.com.':
+      'Found a bug or have an idea? Report on GitHub Issues or email xaviercuevas071@gmail.com.',
+    'Enviar Feedback / Reportar Bug': 'Send Feedback / Report Bug',
+    'Feedback y Reporte de Bugs': 'Feedback & Bug Report',
+    'Tu reporte ayuda a mejorar ThunderClips para todos': 'Your report helps improve ThunderClips for everyone',
+    'Bug / Error': 'Bug / Error',
+    'Sugerencia / Idea': 'Feature / Idea',
+    'Pregunta': 'Question',
+    'Resumen corto:': 'Short summary:',
+    '¿Qué ocurrió o qué mejorarías?': 'What happened or what would you improve?',
+    'Solo se incluye la versión (v0.4.6) y el texto que escribas. Nunca se envían tus API keys ni vídeos.':
+      'Only the version (v0.4.6) and your text are included. Your API keys and videos are never shared.',
+    'Enviar por Correo': 'Send via Email',
+    'Abrir en GitHub': 'Open on GitHub',
+    'Copiar': 'Copy',
     'Listo para crear': 'Ready to create',
     'Cerrar / Minimizar': 'Close / Minimize',
     'Ver novedades': "What's new",
@@ -691,6 +709,9 @@
     'Volumen del visor': 'Player volume',
     'Enlace VOD o Directo (Twitch, Kick, YouTube, TikTok)...': 'VOD or Live link (Twitch, Kick, YouTube, TikTok)...',
     'Pega aquí https://...': 'Paste https://... here',
+    'Enviar feedback o reportar un error': 'Send feedback or report a bug',
+    'Ej: Al exportar subtítulos en 720p...': 'e.g. Exporting subtitles at 720p...',
+    'Describe los pasos, qué esperabas que pasara o tu sugerencia...': 'Describe the steps, what you expected, or your suggestion...',
   };
 
   let currentLang = 'es';
