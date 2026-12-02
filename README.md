@@ -9,6 +9,7 @@
 [![Languages](https://img.shields.io/badge/UI-ES%20%7C%20EN-10b981?style=for-the-badge)](https://github.com/XavierCuevas/Thunde-Clips)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b?style=for-the-badge)](LICENSE)
 
+[![Download Windows Installer](https://img.shields.io/badge/Download%20Windows%20Installer-v0.4.6%20.exe-10b981?style=for-the-badge&logo=windows)](https://github.com/XavierCuevas/Thunde-Clips/releases/latest)
 [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/xavi6709)
 
 **Turn long videos and live streams into vertical 9:16 clips for TikTok, Reels & YouTube Shorts — 100% free, local-first, no accounts, no licenses.**  
