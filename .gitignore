@@ -1,0 +1,131 @@
+# ═════════════════════════════════════════════════════════════════════
+# THUNDERCLIPS PRO · GITIGNORE DE MÁXIMA SEGURIDAD (ANTI-LEAKS / GITHUB)
+# ═════════════════════════════════════════════════════════════════════
+
+# --- SECRETOS, CREDENCIALES Y VARIABLES DE ENTORNO ---
+.env
+.env.local
+.env.production
+.env.development
+!.env.example
+
+# --- LLAVES PRIVADAS CRIPTOGRÁFICAS DEL AUTOR (NUNCA SUBIR A GITHUB) ---
+private_keys/
+*.pem
+*.key
+master_private.pem
+licencias_emitidas.json
+
+# --- TOKENS DE AUTENTICACIÓN Y APIS ---
+youtube/token.json
+token.json
+client_secret*.json
+credentials.json
+*.session
+
+# --- LICENCIAS ACTIVAS Y SESIONES PERSISTENTES LOCALES ---
+*.tc
+*.lic
+license.tc
+license.lic
+user_session.tc
+
+# --- DATOS PERSISTENTES DE SANDBOX ---
+sandbox_persist/
+
+# --- ENTORNO VIRTUAL Y DEPENDENCIAS ---
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# --- ARCHIVOS COMPILADOS Y CACHÉ DE PYTHON ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- SALIDAS DE EMPAQUETADO / PYINSTALLER / INNO SETUP ---
+*.spec
+!installer/thunderclips.spec
+installer_output/
+installer_build/
+*.exe
+*.zip
+*.msi
+
+# --- MULTIMEDIA PESADA Y CARPETAS TEMPORALES DE PROCESAMIENTO ---
+workspace/
+biblioteca/
+clips/
+clips_test_reales/
+clips_verificacion/
+backups/
+_archive/
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.mp3
+*.wav
+*.m4a
+
+# --- ARCHIVOS BINARIOS DEPENDIENTES DE LA MÁQUINA ---
+bin/*.exe
+!bin/.gitkeep
+
+# --- LOGS Y REGISTROS DE DEPURACIÓN ---
+*.log
+logs/
+scratch_*.txt
+
+# --- HERRAMIENTAS INTERNAS / PRIVADAS (NO SUBIR A REPO PÚBLICO) ---
+Abrir_Admin_PC.bat
+abrir_panel_admin.bat
+generador_licencias.bat
+tools/admin_panel.py
+tools/keygen_admin.py
+tools/keygen_admin_gui.py
+supabase/
+database/
+vercel_hub/
+website/
+reports/
+ShowUrbanoClips/
+AGENTS.md
+FLUJO_TRABAJO_Y_SANDBOX.md
+docs/GUIA_GESTION_CUENTAS_Y_SUPABASE.md
+docs/SEGURIDAD_GITHUB_Y_VARIABLES.md
+verificar_seguridad_github.bat
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- CONFIGURACIONES DE EDITORES / SISTEMA OPERATIVO ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini

@@ -1,0 +1,15 @@
+customtkinter>=5.2
+yt-dlp>=2025.1.1
+ffmpeg-python>=0.2.0
+faster-whisper>=1.0.3
+opencv-python>=4.9
+numpy>=1.26
+requests>=2.31
+python-dotenv>=1.0
+# Publicación en YouTube (API oficial)
+google-api-python-client>=2.120
+google-auth-oauthlib>=1.2
+# Además: FFmpeg instalado y en el PATH (ffmpeg -version)
+pillow>=10.0
+tkinterdnd2>=0.4
+pywebview>=6.0

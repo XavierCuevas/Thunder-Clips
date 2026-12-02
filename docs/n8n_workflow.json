@@ -1,0 +1,603 @@
+{
+  "name": "ZeroTouch → Instagram + Facebook Reels",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zero-touch-clip",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook Clip",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "zero-touch-clip"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Los tokens e IDs llegan desde la app (Configuración → Publicación): aquí no hay que editar nada.\nconst item = $input.first();\nconst buf = await this.helpers.getBinaryDataBuffer(0, 'video');\nconst b = item.json.body || {};\nconst tags = (b.hashtags || '').trim();\nconst caption = [b.description || b.title || '', tags].filter(Boolean).join('\\n\\n').slice(0, 2150);\nitem.json = {\n  title: b.title || 'Clip',\n  caption,\n  platforms: b.platforms || '',\n  v: b.api_version || 'v26.0',\n  fb_page_id: b.fb_page_id || '',\n  fb_page_token: b.fb_page_token || '',\n  ig_user_id: b.ig_user_id || '',\n  video_size: buf.length,\n};\nreturn [item];"
+      },
+      "name": "Preparar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.platforms }}",
+              "rightValue": "instagram",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "¿Instagram?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.platforms }}",
+              "rightValue": "facebook",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "¿Facebook?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Preparar').item.json.v }}/{{ $('Preparar').item.json.ig_user_id }}/media",
+        "options": {
+          "timeout": 600000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ media_type: 'REELS', upload_type: 'resumable', caption: $json.caption, share_to_feed: true, access_token: $json.fb_page_token }) }}"
+      },
+      "name": "IG 1 Crear contenedor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Los nodos HTTP no conservan el vídeo: lo recuperamos de \"Preparar\" para el siguiente paso de subida.\nconst prev = $('Preparar').first();\nreturn [{ json: { ...prev.json, ...$json }, binary: prev.binary }];"
+      },
+      "name": "IG adjuntar vídeo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://rupload.facebook.com/ig-api-upload/{{ $('Preparar').item.json.v }}/{{ $json.id }}",
+        "options": {
+          "timeout": 600000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=OAuth {{ $json.fb_page_token }}"
+            },
+            {
+              "name": "offset",
+              "value": "0"
+            },
+            {
+              "name": "file_size",
+              "value": "={{ $json.video_size }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "video"
+      },
+      "name": "IG 2 Subir vídeo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        160
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 10000
+    },
+    {
+      "parameters": {
+        "amount": 45,
+        "unit": "seconds"
+      },
+      "name": "IG 3 Esperar",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        160
+      ],
+      "webhookId": "ig-espera"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://graph.facebook.com/{{ $('Preparar').item.json.v }}/{{ $('IG 1 Crear contenedor').item.json.id }}?fields=status_code",
+        "options": {
+          "timeout": 600000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Preparar').item.json.fb_page_token }}"
+            }
+          ]
+        }
+      },
+      "name": "IG 4 Estado",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "s1",
+                    "leftValue": "={{ $json.status_code }}",
+                    "rightValue": "FINISHED",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "FINISHED"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "s2",
+                    "leftValue": "={{ $json.status_code }}",
+                    "rightValue": "IN_PROGRESS",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "IN_PROGRESS"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "name": "IG 5 ¿Listo?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1920,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Preparar').item.json.v }}/{{ $('Preparar').item.json.ig_user_id }}/media_publish",
+        "options": {
+          "timeout": 600000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ creation_id: $('IG 1 Crear contenedor').item.json.id, access_token: $('Preparar').item.json.fb_page_token }) }}"
+      },
+      "name": "IG 6 Publicar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 10000
+    },
+    {
+      "parameters": {
+        "errorMessage": "=Instagram no pudo procesar el vídeo (estado: {{ $json.status_code }})"
+      },
+      "name": "IG error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Preparar').item.json.v }}/{{ $json.fb_page_id }}/video_reels",
+        "options": {
+          "timeout": 600000
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "specifyBody": "keypair",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "upload_phase",
+              "value": "start"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $json.fb_page_token }}"
+            }
+          ]
+        }
+      },
+      "name": "FB 1 Iniciar subida",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Los nodos HTTP no conservan el vídeo: lo recuperamos de \"Preparar\" para el siguiente paso de subida.\nconst prev = $('Preparar').first();\nreturn [{ json: { ...prev.json, ...$json }, binary: prev.binary }];"
+      },
+      "name": "FB adjuntar vídeo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.upload_url }}",
+        "options": {
+          "timeout": 600000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=OAuth {{ $json.fb_page_token }}"
+            },
+            {
+              "name": "offset",
+              "value": "0"
+            },
+            {
+              "name": "file_size",
+              "value": "={{ $json.video_size }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "video"
+      },
+      "name": "FB 2 Subir vídeo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        600
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 10000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Preparar').item.json.v }}/{{ $('Preparar').item.json.fb_page_id }}/video_reels",
+        "options": {
+          "timeout": 600000
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "specifyBody": "keypair",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "upload_phase",
+              "value": "finish"
+            },
+            {
+              "name": "video_id",
+              "value": "={{ $('FB 1 Iniciar subida').item.json.video_id }}"
+            },
+            {
+              "name": "video_state",
+              "value": "PUBLISHED"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('Preparar').item.json.caption }}"
+            },
+            {
+              "name": "title",
+              "value": "={{ $('Preparar').item.json.title }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('Preparar').item.json.fb_page_token }}"
+            }
+          ]
+        }
+      },
+      "name": "FB 3 Publicar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        600
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 10000
+    }
+  ],
+  "connections": {
+    "Webhook Clip": {
+      "main": [
+        [
+          {
+            "node": "Preparar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar": {
+      "main": [
+        [
+          {
+            "node": "¿Instagram?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "¿Facebook?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Instagram?": {
+      "main": [
+        [
+          {
+            "node": "IG 1 Crear contenedor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IG 1 Crear contenedor": {
+      "main": [
+        [
+          {
+            "node": "IG adjuntar vídeo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IG adjuntar vídeo": {
+      "main": [
+        [
+          {
+            "node": "IG 2 Subir vídeo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IG 2 Subir vídeo": {
+      "main": [
+        [
+          {
+            "node": "IG 3 Esperar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IG 3 Esperar": {
+      "main": [
+        [
+          {
+            "node": "IG 4 Estado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IG 4 Estado": {
+      "main": [
+        [
+          {
+            "node": "IG 5 ¿Listo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IG 5 ¿Listo?": {
+      "main": [
+        [
+          {
+            "node": "IG 6 Publicar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IG 3 Esperar",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IG error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Facebook?": {
+      "main": [
+        [
+          {
+            "node": "FB 1 Iniciar subida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FB 1 Iniciar subida": {
+      "main": [
+        [
+          {
+            "node": "FB adjuntar vídeo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FB adjuntar vídeo": {
+      "main": [
+        [
+          {
+            "node": "FB 2 Subir vídeo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FB 2 Subir vídeo": {
+      "main": [
+        [
+          {
+            "node": "FB 3 Publicar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

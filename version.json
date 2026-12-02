@@ -1,0 +1,14 @@
+{
+  "version": "0.4.6",
+  "min_version_requerida": "0.4.6",
+  "obligatoria": true,
+  "fecha": "2026-11-25",
+  "novedades": [
+    "Actualización v0.4.6 · Estudio Manual 30m en La Casa, Pre-grabación DVR, Config completa y Drive Dueño",
+    "Apartado de Edición Manual de últimos 30 minutos dentro de La Casa de Alofoke (reutiliza crudo 24/7 o pre-graba sin IA)",
+    "Refuerzo del Editor Manual: pines Hype, rangos rápidos 5m/15m/30m, auto-sync DVR y envío directo a La Casa",
+    "Configuración ampliada de La Casa: intervalo por bloque, calidad, encuadre, subtítulos, Anti-Content ID y buffer 30m",
+    "Mini configuración de Google Drive / Web (subir automático y borrar si se sube) para el Dueño"
+  ],
+  "download_url": "https://github.com/rakoon-pages/updatethunder/releases/download/v0.4.6/ThunderClips_Setup_v0.4.6.exe"
+}
